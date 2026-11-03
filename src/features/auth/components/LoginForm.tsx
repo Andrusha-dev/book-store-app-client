@@ -6,6 +6,8 @@ import {useForm} from "react-hook-form";
 import {LoginDto} from "@/shared/api/dto";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useAuth} from "@/features/auth/hooks/use-auth";
+import {convertErrorMessageToString} from "@/shared/utils/error.utils";
+import {PageLoader} from "@/shared/components/ui/PageLoader";
 
 
 
@@ -32,11 +34,9 @@ export function LoginForm() {
         try {
             await login(data); //Здійснюєм логін
         } catch(error) {
-            setServerError((error as Error).message)
+            setServerError(convertErrorMessageToString((error as Error).message));
         }
     }
-
-
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="max-w-md mx-auto p-6 border rounded-lg shadow-md space-y-4">

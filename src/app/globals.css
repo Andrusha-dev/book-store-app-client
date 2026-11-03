@@ -8,6 +8,7 @@
   --background: #f4ecec;
   --muted-background: #e1d7cd;
   --card-background: #f6c49f;
+  --card-hover-background: #f7d2b7;
   --card-item-background: #edc4a5;
   --form-background: #c49bdd;
   --input-background: #f5e4fb;
@@ -43,6 +44,7 @@
   --background: #0a0a0a;
   --muted-background: #171616;
   --card-background: #372c26;
+  --card-hover-background: #453830;
   --card-item-background: #473730;
   --form-background: #4c335a;
   --input-background: #56475e;
@@ -77,6 +79,7 @@
   --color-background: var(--background);
   --color-muted-background: var(--muted-background);
   --color-card-background: var(--card-background);
+  --color-card-hover-background: var(--card-hover-background);
   --color-card-item-background: var(--card-item-background);
   --color-form-background: var(--form-background);
   --color-input-background: var(--input-background);

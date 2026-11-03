@@ -7,20 +7,17 @@ import {useAuth} from "@/features/auth/hooks/use-auth";
 
 //Компонент обгортка для захищених сторінок. Викликається у шаблонах захищених маршрутів
 export function AuthGuard({children}: { children: React.ReactNode}) {
-    const {isAuthenticated} = useAuth();
-    const [isAuthorized, setIsAuthorized] = useState<boolean>(false);
+    const {authStatus} = useAuth();
     const router = useRouter();
 
     useEffect(() => {
-        if(!isAuthenticated()) {
-            router.push("/login");
-        } else {
-            setIsAuthorized(true);
+        if(authStatus === "guest") {
+            router.replace("/login");
         }
 
-    }, [isAuthenticated, router]);
+    }, [authStatus, router]);
 
-    if(!isAuthorized) {
+    if(authStatus !== "authenticated") {
         return <PageLoader/>
     }
 

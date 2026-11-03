@@ -1,15 +1,13 @@
 "use client"
 
 import {PageLoader} from "@/shared/components/ui/PageLoader";
-import {useEffect, useState} from "react";
-import {userControllerFindMeResponse} from "@/shared/api/services/user";
-import {useUser} from "@/features/account/hooks/use-user";
 import {ErrorMessage} from "@/shared/components/ui/ErrorMessage";
-import {toLocaleString} from "eslint-config-next";
 import {useAuth} from "@/features/auth/hooks/use-auth";
+import {useUserControllerFindMe} from "@/shared/api/services/user";
+import {convertErrorMessageToString} from "@/shared/utils/error.utils";
 
 export function UserProfile() {
-    const {user, isLoading, error} = useUser();
+    const {data: user, isLoading, error, refetch} = useUserControllerFindMe();
     const {logout} = useAuth();
 
     if(isLoading) {
@@ -17,7 +15,7 @@ export function UserProfile() {
     }
 
     if(error) {
-        return <ErrorMessage message={error} />
+        return <ErrorMessage message={convertErrorMessageToString(error.message)} onRetry={refetch} />
     }
 
     return (

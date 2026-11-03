@@ -34,19 +34,16 @@ export const customFetch = async <T>(url: string, options?: RequestInit): Promis
     const token = isClient ? localStorage.getItem('accessToken') : null;//Якщо ми на клієнті, то витягуєм accessToken
 
     const headers = new Headers(options?.headers);
-    //Якщо токен є і маршрут захищений, то вказуєм токен у заголовку
-    if (token && !headers.has('Authorization')) {
+    //Якщо токен є, то вказуєм токен у заголовку
+    if (token) {
         headers.set('Authorization', `Bearer ${token}`);
     }
-    //Для файлів FormData залишаємо Content-Type без змін, а для решти запитів вказуємо 'Content-Type': 'application/json'
-    if (!headers.has('Content-Type') && !(options?.body instanceof FormData)) {
-        headers.set('Content-Type', 'application/json');
-    }
 
-
+    //Мережеві помилки летять далі як є
     let response = await fetch(`${env.NEXT_PUBLIC_BACKEND_URL}${url}`, {
         ...options,
-        headers
+        headers,
+        credentials: 'include',
     });
 
     // Рефреш та перевірка токена виконуються лише на клієнті
@@ -55,19 +52,21 @@ export const customFetch = async <T>(url: string, options?: RequestInit): Promis
 
         if (newAccessToken) {
             headers.set('Authorization', `Bearer ${newAccessToken}`);
+            //Мережеві помилки летять далі як є
             response = await fetch(`${env.NEXT_PUBLIC_BACKEND_URL}${url}`, {
                 ...options,
                 headers,
+                credentials: 'include',
             });
         }
     }
 
-    //Пробуєм розпарсити тіло відповіді
-    const responseData = await response.json();
+    //Помилки парсинга json (наприклад, коли nginx присилає html) летять далі як є
+    const body = await response.json();
 
-    return {
-        data: responseData,
-        status: response.status,
-        headers: response.headers
-    } as T
+    if (!response.ok) {
+        throw body;
+    }
+
+    return body as T;
 };

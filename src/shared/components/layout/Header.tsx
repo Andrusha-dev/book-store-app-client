@@ -10,12 +10,7 @@ import {useEffect, useState} from "react";
 
 
 export function Header() {
-    const {isAuthenticated} = useAuth();
-    const [isAuthorized, setIsAuthorized] = useState<boolean>(false);
-
-    useEffect(() => {
-        setIsAuthorized(isAuthenticated())
-    }, [])
+    const {authStatus} = useAuth();
 
     return (
         <header className="flex items-center justify-between bg-header-background px-2">
@@ -32,11 +27,11 @@ export function Header() {
                     </li>
                     <li>
                         <Link
-                            href={!isAuthorized ? "/login" : "/account"}
+                            href={authStatus === "authenticated" ? "/account" : "/login"}
                             className="inline-block hover:bg-header-hover-background p-5"
                         >
                             <UserCheck className="inline-block mr-2"/>
-                            {!isAuthorized ? <span>Вхід/Реєстрація</span> : <span>Аккаунт</span>}
+                            {authStatus === "authenticated" ? <span>Аккаунт</span> : <span>Вхід/Реєстрація</span>}
                         </Link>
                     </li>
                     <li>

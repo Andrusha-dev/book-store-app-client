@@ -3,29 +3,44 @@
 import { useRouter } from "next/navigation";
 import {
     authControllerLoginWithCredentials,
-    authControllerLoginWithCredentialsResponse
 } from "@/shared/api/services/auth";
-import {convertErrorMessageToString} from "@/shared/utils/error.utils";
-import {LoginDto} from "@/shared/api/dto";
+import {AuthResponseDto, LoginDto} from "@/shared/api/dto";
+import {useEffect, useState} from "react";
+import {useAuthStore} from "@/features/auth/store/auth.store";
 
 export function useAuth() {
     const router = useRouter();
+    const {authStatus, setAuthStatus} = useAuthStore();
+
+    useEffect(() => {
+        setAuthStatus(localStorage.getItem("accessToken") ? "authenticated" : "guest");
+    }, [setAuthStatus])
 
     const login = async (dto: LoginDto) => {
-        let response: authControllerLoginWithCredentialsResponse;
+        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
+        localStorage.setItem("accessToken", response.accessToken);
+        setAuthStatus("authenticated");
+        router.replace("/account");
+    }
 
-        try {
-            response = await authControllerLoginWithCredentials(dto);
-        } catch(error) {
-            throw new Error("Не вдалось підключитись до сервера. Спробуйте пізніше")
-        }
+    const logout = () => {
+        localStorage.removeItem("accessToken");
+        setAuthStatus("guest");
+        router.replace("/login");
+    }
+    return {
+        login,
+        logout,
+        authStatus,
+    }
 
-        if(response.status === 201) {
-            localStorage.setItem("accessToken", response.data.accessToken);
-            router.replace("/account");
-        } else {
-            throw new Error(convertErrorMessageToString(response.data.message));
-        }
+    /*
+    const router = useRouter();
+
+    const login = async (dto: LoginDto) => {
+        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
+        localStorage.setItem("accessToken", response.accessToken);
+        router.replace("/account");
     }
 
     const logout = () => {
@@ -42,5 +57,7 @@ export function useAuth() {
         login,
         logout,
         isAuthenticated,
-    };
+    }
+     */
+
 }
