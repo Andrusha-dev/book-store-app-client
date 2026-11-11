@@ -3,11 +3,11 @@
 import {useRouter} from "next/navigation";
 import React, {useEffect, useState} from "react";
 import {PageLoader} from "@/shared/components/ui/PageLoader";
-import {useAuth} from "@/features/auth/hooks/use-auth";
+import {useAuthStore} from "@/features/auth/store/auth.store";
 
 //Компонент обгортка для захищених сторінок. Викликається у шаблонах захищених маршрутів
 export function AuthGuard({children}: { children: React.ReactNode}) {
-    const {authStatus} = useAuth();
+    const {authStatus} = useAuthStore();
     const router = useRouter();
 
     useEffect(() => {

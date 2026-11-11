@@ -4,5 +4,11 @@ import {UserProfile} from "@/features/account";
 export const instant = false;
 
 export default function AccountPage() {
-    return <UserProfile/>
+    return (
+        <section
+            className="sm:w-xl md:w-2xl lg:w-4xl xl:w-6xl p-4 bg-muted-background text-muted-foreground rounded-custom"
+        >
+            <UserProfile/>
+        </section>
+    );
 }

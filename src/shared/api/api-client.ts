@@ -1,4 +1,5 @@
 import {env} from "@/shared/config/env";
+import {useAuthStore} from "@/features/auth/store/auth.store";
 
 
 export const refreshAccessToken = async (): Promise<string | null> => {
@@ -18,12 +19,14 @@ export const refreshAccessToken = async (): Promise<string | null> => {
         localStorage.setItem('accessToken', accessToken);
         return accessToken;
     } catch (error) {
+        //При невдалому рефреші, очищуєм токен і змінюєм статус користувача в store
         localStorage.removeItem('accessToken');
-
+        useAuthStore.getState().setAuthStatus("guest");
+        /*
         if (window.location.pathname !== '/login') {
             window.location.href = '/login';
         }
-
+        */
         return null;
     }
 };

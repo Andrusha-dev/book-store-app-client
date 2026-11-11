@@ -2,62 +2,55 @@
 
 import { useRouter } from "next/navigation";
 import {
-    authControllerLoginWithCredentials,
+    authControllerLoginWithCredentials, authControllerLogout, authControllerRegister, getAuthControllerGoogleAuthUrl,
 } from "@/shared/api/services/auth";
-import {AuthResponseDto, LoginDto} from "@/shared/api/dto";
+import {AuthResponseDto, CreateUserDto, LoginDto} from "@/shared/api/dto";
 import {useEffect, useState} from "react";
 import {useAuthStore} from "@/features/auth/store/auth.store";
+import {env} from "@/shared/config/env";
+import {useQueryClient} from "@tanstack/react-query";
 
 export function useAuth() {
     const router = useRouter();
-    const {authStatus, setAuthStatus} = useAuthStore();
+    const {setAuthStatus} = useAuthStore();
+    const queryClient = useQueryClient();
 
-    useEffect(() => {
-        setAuthStatus(localStorage.getItem("accessToken") ? "authenticated" : "guest");
-    }, [setAuthStatus])
-
-    const login = async (dto: LoginDto) => {
-        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
+    const register = async (dto: CreateUserDto) => {
+        const response: AuthResponseDto = await authControllerRegister(dto);
+        queryClient.clear();
         localStorage.setItem("accessToken", response.accessToken);
         setAuthStatus("authenticated");
         router.replace("/account");
     }
 
-    const logout = () => {
+    const login = async (dto: LoginDto) => {
+        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
+        queryClient.clear();
+        localStorage.setItem("accessToken", response.accessToken);
+        setAuthStatus("authenticated");
+        router.replace("/account");
+    }
+    const loginWithGoogleOAuth = async () => {
+        //Робимо редірект в браузері на ендпойнт сервера для google OAuth
+        window.location.href = `${env.NEXT_PUBLIC_BACKEND_URL}${getAuthControllerGoogleAuthUrl()}`
+    }
+
+    const logout = async () => {
+        try {
+            await authControllerLogout();
+        } catch {} //При збої очистки куки, глушим помилку, щоб решта локальних даних очистилась
+
+        queryClient.clear();
         localStorage.removeItem("accessToken");
         setAuthStatus("guest");
         router.replace("/login");
     }
-    return {
-        login,
-        logout,
-        authStatus,
-    }
 
-    /*
-    const router = useRouter();
-
-    const login = async (dto: LoginDto) => {
-        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
-        localStorage.setItem("accessToken", response.accessToken);
-        router.replace("/account");
-    }
-
-    const logout = () => {
-        localStorage.removeItem("accessToken");
-        router.replace("/login");
-    }
-
-    const isAuthenticated = () => {
-        if (typeof window === "undefined") return false;
-        return Boolean(localStorage.getItem("accessToken"));
-    };
 
     return {
+        register,
         login,
+        loginWithGoogleOAuth,
         logout,
-        isAuthenticated,
     }
-     */
-
 }

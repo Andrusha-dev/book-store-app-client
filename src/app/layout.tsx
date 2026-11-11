@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import {Providers} from "@/app/providers";
+import {Header} from "@/shared/components/layout/Header";
+import {Footer} from "@/shared/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
 });
 
 const geistMono = Geist_Mono({
@@ -25,9 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         suppressHydrationWarning //Цей атрибут обовязково потрібен для ігнорування помилок гідрації
     >
-      <body className="min-h-full flex flex-col">
+      <body className="h-full flex flex-col">
         <Providers>
-          {children}
+          <Header/>
+          <main className="flex-1 flex flex-col items-center py-4 overflow-y-auto">
+            {children}
+          </main>
+          <Footer/>
         </Providers>
       </body>
     </html>

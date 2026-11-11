@@ -7,12 +7,13 @@ export function ThemeToggle() {
     const {theme, setTheme} = useTheme();
     const [mounted, setMounted] = useState(false);
 
-
+    /*
     useEffect(() => setMounted(true), []); //Лише коли компонент відрендериться, змінюємо mounted на true
     //Інакше нічого не рендеримо, бо значення теми ще не підвантажилось і кнопка не спрацює
     if(!mounted) {
         return null;
     }
+     */
 
 
     return (

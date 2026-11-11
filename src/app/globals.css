@@ -10,11 +10,12 @@
   --card-background: #f6c49f;
   --card-hover-background: #f7d2b7;
   --card-item-background: #edc4a5;
+  --error-background: #bfbdbd;
   --form-background: #c49bdd;
   --input-background: #f5e4fb;
-  --input-focus-background: #f7f0fb;
-  --button-background: #aab8fb;
-  --button-hover-background: #bbc6fd;
+  --input-focus-background: #fdf8ff;
+  --button-background: #657ce8;
+  --button-hover-background: #8797ec;
   --header-background: #dd8b8b;
   --header-hover-background: #eaa7a7;
   --footer-background: #dd8bb9;
@@ -33,6 +34,8 @@
   --sidebar-foreground: #171717;
   /*Рамка*/
   --border: #232225;
+  /*Рамка виділення полів, кнопок*/
+  --focus-ring: #3b82f6;
 
   /*ЗКРУГЛЕННЯ*/
   --radius: 0.5rem;
@@ -46,11 +49,12 @@
   --card-background: #372c26;
   --card-hover-background: #453830;
   --card-item-background: #473730;
+  --error-background: #7a6d8e;
   --form-background: #4c335a;
   --input-background: #56475e;
-  --input-focus-background: #5a4a63;
-  --button-background: #3b4471;
-  --button-hover-background: #373e63;
+  --input-focus-background: #675770;
+  --button-background: #2d49da;
+  --button-hover-background: #485ccd;
   --header-background: #201212;
   --header-hover-background: #2c1a1a;
   --footer-background: #371c2b;
@@ -71,6 +75,9 @@
 
   /*Рамка*/
   --border: #ada9b6;
+
+  /*Рамка виділення полів, кнопок*/
+  --focus-ring: #60a5fa;
 }
 
 @theme inline {
@@ -81,6 +88,7 @@
   --color-card-background: var(--card-background);
   --color-card-hover-background: var(--card-hover-background);
   --color-card-item-background: var(--card-item-background);
+  --color-error-background: var(--error-background);
   --color-form-background: var(--form-background);
   --color-input-background: var(--input-background);
   --color-input-focus-background: var(--input-focus-background);
@@ -94,8 +102,8 @@
   --color-sidebar-hover-background: var(--sidebar-hover-background);
   /*Текст*/
   --color-foreground: var(--foreground);
-  --color-error-foreground: var(--error-foreground);
   --color-card-foreground: var(--card-foreground);
+  --color-error-foreground: var(--error-foreground);
   --color-form-foreground: var(--form-foreground);
   --color-input-foreground: var(--input-foreground);
   --color-button-foreground: var(--button-foreground);
@@ -104,6 +112,8 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   /*Рамка*/
   --color-border: var(--border);
+  /*Рамка виділення полів, кнопок*/
+  --color-focus-ring: var(--focus-ring);
 
   /*ЗКРУГЛЕННЯ*/
   --radius-custom: var(--radius);
@@ -116,7 +126,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 /*

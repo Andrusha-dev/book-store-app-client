@@ -5,6 +5,7 @@ import {ErrorMessage} from "@/shared/components/ui/ErrorMessage";
 import {useAuth} from "@/features/auth/hooks/use-auth";
 import {useUserControllerFindMe} from "@/shared/api/services/user";
 import {convertErrorMessageToString} from "@/shared/utils/error.utils";
+import {Button} from "@/shared/components/ui/Button";
 
 export function UserProfile() {
     const {data: user, isLoading, error, refetch} = useUserControllerFindMe();
@@ -19,7 +20,7 @@ export function UserProfile() {
     }
 
     return (
-        <section className="p-4 rounded-custom bg-card-background text-card-foreground">
+        <div className="rounded-custom bg-card-background text-card-foreground p-4">
             <h1>Ваша персональна інформація</h1>
             <p>
                 <span><b>ID:</b> {user?.id}</span><br/>
@@ -33,12 +34,10 @@ export function UserProfile() {
                 <span><b>Дата створення облікового запису:</b> {user?.createdAt}</span><br/>
                 <span><b>Дата оновлення облікового запису:</b> {user?.updatedAt}</span><br/>
             </p>
-            <button
-                className="bg-button-background hover:bg-button-hover-background text-button-foreground p-2 rounded-custom"
+            <Button
+                text="Вийти"
                 onClick={logout}
-            >
-                Вийти
-            </button>
-        </section>
+            />
+        </div>
     )
 }
