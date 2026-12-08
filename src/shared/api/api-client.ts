@@ -1,5 +1,6 @@
 import {env} from "@/shared/config/env";
 import {useAuthStore} from "@/features/auth/store/auth.store";
+import {convertErrorMessageToString} from "@/shared/utils/error.utils";
 
 
 export const refreshAccessToken = async (): Promise<string | null> => {
@@ -68,7 +69,7 @@ export const customFetch = async <T>(url: string, options?: RequestInit): Promis
     const body = await response.json();
 
     if (!response.ok) {
-        throw body;
+        throw new Error(convertErrorMessageToString(body.message));
     }
 
     return body as T;

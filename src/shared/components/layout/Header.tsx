@@ -5,8 +5,6 @@ import {ThemeToggle} from "@/shared/components/ui/ThemeToggle";
 import logo from "@/shared/assets/book-store-logo.png"
 import Image from "next/image";
 import {House, UserCheck, LayoutList, ShoppingBasket} from "lucide-react"
-import {useAuth} from "@/features/auth/hooks/use-auth";
-import {useEffect, useState} from "react";
 import {useAuthStore} from "@/features/auth/store/auth.store";
 
 

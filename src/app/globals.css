@@ -29,11 +29,14 @@
   --form-foreground: #171717;
   --input-foreground: #171717;
   --button-foreground: #171717;
+  --link-foreground: #4141d6;
   --header-foreground: #171717;
   --footer-foreground: #171717;
   --sidebar-foreground: #171717;
   /*Рамка*/
   --border: #232225;
+  /*Тінь*/
+  --shadow: #0000001a;
   /*Рамка виділення полів, кнопок*/
   --focus-ring: #3b82f6;
 
@@ -69,13 +72,15 @@
   --form-foreground: #f4ecec;
   --input-foreground: #f4ecec;
   --button-foreground: #f4ecec;
+  --link-foreground: #5c5cfa;
   --header-foreground: #f4ecec;
   --footer-foreground: #f4ecec;
   --sidebar-foreground: #f4ecec;
 
   /*Рамка*/
   --border: #ada9b6;
-
+  /*Тінь*/
+  --shadow: #272626;
   /*Рамка виділення полів, кнопок*/
   --focus-ring: #60a5fa;
 }
@@ -107,11 +112,14 @@
   --color-form-foreground: var(--form-foreground);
   --color-input-foreground: var(--input-foreground);
   --color-button-foreground: var(--button-foreground);
+  --color-link-foreground: var(--link-foreground);
   --color-header-foreground: var(--header-foreground);
   --color-footer-foreground: var(--footer-foreground);
   --color-sidebar-foreground: var(--sidebar-foreground);
   /*Рамка*/
   --color-border: var(--border);
+  /*Тінь*/
+  --color-shadow: var(--shadow);
   /*Рамка виділення полів, кнопок*/
   --color-focus-ring: var(--focus-ring);
 

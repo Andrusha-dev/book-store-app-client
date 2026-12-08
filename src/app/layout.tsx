@@ -30,8 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="h-full flex flex-col">
         <Providers>
           <Header/>
-          <main className="flex-1 flex flex-col items-center py-4 overflow-y-auto">
-            {children}
+          <main className="flex-1 flex flex-col items-center py-4 overflow-y-auto scrollbar-track-transparent scrollbar-thumb-border/50 scrollbar-thin">
+            <div className="w-full sm:max-w-xl md:max-w-2xl lg:max-w-4xl xl:max-w-6xl">
+              {children}
+            </div>
           </main>
           <Footer/>
         </Providers>

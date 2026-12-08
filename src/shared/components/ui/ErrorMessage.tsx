@@ -1,3 +1,4 @@
+import {Heading} from "@/shared/components/ui/Heading";
 
 interface ErrorMessageProps {
     title?: string;
@@ -7,8 +8,8 @@ interface ErrorMessageProps {
 
 export function ErrorMessage({title = "Упс. Сталась помилка", message, onRetry}: ErrorMessageProps) {
     return (
-        <article className="p-4 border-2 border-red-700 bg-card-background text-card-foreground rounded-custom">
-            <h3>{title}</h3>
+        <article className="p-4 border-2 border-red-700 bg-card-background text-error-foreground rounded-custom">
+            <Heading headingSize="h2">{title}</Heading>
             <p>{message}</p>
             <button
                 onClick={onRetry}

@@ -23,6 +23,7 @@ import type {
 import type {
   ErrorResponseDto,
   ProductControllerFindManyParams,
+  ProductFiltersResponseDto,
   ProductResponseDto,
   ProductsResponseDto
 } from '../dto';
@@ -54,7 +55,7 @@ export const getProductControllerFindManyUrl = (params: ProductControllerFindMan
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
-    const explodeParameters = ["coverTypes","languages"];
+    const explodeParameters = ["categories","authors","publishers","coverTypes","languages"];
 
     if (Array.isArray(value) && explodeParameters.includes(key)) {
       value.forEach((v) => {
@@ -148,6 +149,100 @@ export function useProductControllerFindMany<TData = Awaited<ReturnType<typeof p
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getProductControllerFindManyQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getProductControllerFindFilterOptionsUrl = () => {
+
+
+
+
+  return `/api/v1/products/filters`
+}
+
+export const productControllerFindFilterOptions = async ( options?: Parameters<typeof customFetch>[1]): Promise<ProductFiltersResponseDto> => {
+
+  return customFetch<ProductFiltersResponseDto>(getProductControllerFindFilterOptionsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getProductControllerFindFilterOptionsQueryKey = () => {
+    return [
+    `/api/v1/products/filters`
+    ] as const;
+    }
+
+
+export const getProductControllerFindFilterOptionsQueryOptions = <TData = Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError = ErrorResponseDto>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getProductControllerFindFilterOptionsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof productControllerFindFilterOptions>>> = ({ signal }) => productControllerFindFilterOptions({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ProductControllerFindFilterOptionsQueryResult = NonNullable<Awaited<ReturnType<typeof productControllerFindFilterOptions>>>
+export type ProductControllerFindFilterOptionsQueryError = ErrorResponseDto
+
+
+export function useProductControllerFindFilterOptions<TData = Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError = ErrorResponseDto>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof productControllerFindFilterOptions>>,
+          TError,
+          Awaited<ReturnType<typeof productControllerFindFilterOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProductControllerFindFilterOptions<TData = Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError = ErrorResponseDto>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof productControllerFindFilterOptions>>,
+          TError,
+          Awaited<ReturnType<typeof productControllerFindFilterOptions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProductControllerFindFilterOptions<TData = Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError = ErrorResponseDto>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useProductControllerFindFilterOptions<TData = Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError = ErrorResponseDto>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof productControllerFindFilterOptions>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getProductControllerFindFilterOptionsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

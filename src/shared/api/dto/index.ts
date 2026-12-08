@@ -53,6 +53,7 @@ export * from './pageMetaDto.zod';
 export * from './paymentResponseDto.zod';
 export * from './productBaseResponseDto.zod';
 export * from './productControllerFindManyParams.zod';
+export * from './productFiltersResponseDto.zod';
 export * from './productResponseDto.zod';
 export * from './productsResponseDto.zod';
 export * from './publisherControllerFindManyParams.zod';

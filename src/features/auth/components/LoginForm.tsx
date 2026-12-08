@@ -46,7 +46,7 @@ export function LoginForm() {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col align-bottom gap-4 max-w-md mx-auto bg-form-background text-form-foreground rounded-custom shadow-md p-6 "
+            className="flex flex-col align-bottom gap-4 max-w-md bg-form-background text-form-foreground rounded-custom shadow-md p-6 "
         >
             <h2 className="text-xl font-bold text-center">Форма автентифікації</h2>
 

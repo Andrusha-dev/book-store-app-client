@@ -9,10 +9,8 @@ import * as zod from 'zod';
 
 export const adminProductControllerFindManyParamsSortByDefault = `createdAt`;
 export const adminProductControllerFindManyParamsMinPriceMin = 0;
-export const adminProductControllerFindManyParamsMinPriceMax = 20000;
 
 export const adminProductControllerFindManyParamsMaxPriceMin = 0;
-export const adminProductControllerFindManyParamsMaxPriceMax = 20000;
 
 export const adminProductControllerFindManyParamsPageNoDefault = 0;
 export const adminProductControllerFindManyParamsPageNoMin = 0;
@@ -23,11 +21,11 @@ export const adminProductControllerFindManyParamsPageSizeMax = 100;
 export const adminProductControllerFindManyParamsSortOrderDefault = `asc`;
 export const AdminProductControllerFindManyParams = zod.object({
   "sortBy": zod.enum(['createdAt', 'price', 'name']).default(adminProductControllerFindManyParamsSortByDefault),
-  "categoryId": zod.uuid().optional(),
-  "authorId": zod.uuid().optional(),
-  "publisherId": zod.uuid().optional(),
-  "minPrice": zod.number().min(adminProductControllerFindManyParamsMinPriceMin).max(adminProductControllerFindManyParamsMinPriceMax).optional(),
-  "maxPrice": zod.number().min(adminProductControllerFindManyParamsMaxPriceMin).max(adminProductControllerFindManyParamsMaxPriceMax).optional(),
+  "categories": zod.array(zod.string()).optional(),
+  "authors": zod.array(zod.string()).optional(),
+  "publishers": zod.array(zod.string()).optional(),
+  "minPrice": zod.number().min(adminProductControllerFindManyParamsMinPriceMin).optional(),
+  "maxPrice": zod.number().min(adminProductControllerFindManyParamsMaxPriceMin).optional(),
   "coverTypes": zod.array(zod.enum(['HARD', 'SOFT'])).optional(),
   "languages": zod.array(zod.string()).optional(),
   "search": zod.string().optional(),

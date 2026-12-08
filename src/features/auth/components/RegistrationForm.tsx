@@ -8,6 +8,7 @@ import {convertErrorMessageToString} from "@/shared/utils/error.utils";
 import {Input} from "@/shared/components/ui/Input";
 import {Button} from "@/shared/components/ui/Button";
 import {RegisterInput, registerInputSchema} from "@/features/auth/schemas/register-input.schema";
+import {Checkbox} from "@/shared/components/ui/Checkbox";
 
 export const RegistrationForm = () => {
   const auth = useAuth();
@@ -31,9 +32,9 @@ export const RegistrationForm = () => {
   return (
       <form
           onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col align-bottom gap-4 max-w-md mx-auto bg-form-background text-form-foreground rounded-custom shadow-md p-6 "
+          className="flex flex-col align-bottom gap-4 max-w-md bg-form-background text-form-foreground rounded-custom shadow-md p-6 "
       >
-        <h2 className="text-xl font-bold text-center">Форма автентифікації</h2>
+        <h2 className="text-xl font-bold text-center">Форма реєстрації</h2>
         { errors.root && <div className="p-3 text-sm bg-error-background text-error-foreground  rounded-custom">{errors.root.message}</div>}
         <div>
           <label className="block text-sm font-medium mb-1">Email</label>
@@ -100,10 +101,9 @@ export const RegistrationForm = () => {
         </div>
         <div className="flex items-center gap-3">
           <label className="text-sm font-medium mb-1 text-nowrap">Сімейний стан: одружений(заміжня)</label>
-          <Input
+          <Checkbox
               type="checkbox"
               {...register("isMarried")}
-              placeholder="true"
           />
         </div>
         <Button
