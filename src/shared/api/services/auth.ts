@@ -25,7 +25,6 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  AuthResponseDto,
   CreateUserDto,
   ErrorResponseDto,
   LoginDto
@@ -62,7 +61,7 @@ export const getAuthControllerRegisterUrl = () => {
   return `/api/v1/auth/register`
 }
 
-export const authControllerRegister = async (createUserDto: CreateUserDto, options?: Parameters<typeof customFetch>[1]): Promise<AuthResponseDto> => {
+export const authControllerRegister = async (createUserDto: CreateUserDto, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -78,7 +77,7 @@ export const authControllerRegister = async (createUserDto: CreateUserDto, optio
     }
     return headers;
   };
-return customFetch<AuthResponseDto>(getAuthControllerRegisterUrl(),
+return customFetch<void>(getAuthControllerRegisterUrl(),
   {
     ...options,
     method: 'POST',
@@ -143,7 +142,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return `/api/v1/auth/login-with-credentials`
 }
 
-export const authControllerLoginWithCredentials = async (loginDto: LoginDto, options?: Parameters<typeof customFetch>[1]): Promise<AuthResponseDto> => {
+export const authControllerLoginWithCredentials = async (loginDto: LoginDto, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -159,7 +158,7 @@ export const authControllerLoginWithCredentials = async (loginDto: LoginDto, opt
     }
     return headers;
   };
-return customFetch<AuthResponseDto>(getAuthControllerLoginWithCredentialsUrl(),
+return customFetch<void>(getAuthControllerLoginWithCredentialsUrl(),
   {
     ...options,
     method: 'POST',
@@ -412,9 +411,9 @@ export const getAuthControllerRefreshUrl = () => {
   return `/api/v1/auth/refresh`
 }
 
-export const authControllerRefresh = async ( options?: Parameters<typeof customFetch>[1]): Promise<AuthResponseDto> => {
+export const authControllerRefresh = async ( options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
-  return customFetch<AuthResponseDto>(getAuthControllerRefreshUrl(),
+  return customFetch<void>(getAuthControllerRefreshUrl(),
   {
     ...options,
     method: 'POST'

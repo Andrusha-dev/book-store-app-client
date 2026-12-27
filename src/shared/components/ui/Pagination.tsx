@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { PageMetaDto } from "@/shared/api/dto";
 import {useSearchParams} from "next/navigation";
-import {Button} from "@/shared/components/ui/Button";
-import {useUrlParams} from "@/shared/hooks/use-url-params"; // назву типу перевірте в згенерованому коді
+
 
 interface PaginationProps {
     meta: PageMetaDto;

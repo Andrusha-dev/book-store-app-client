@@ -30,7 +30,7 @@ export function ProductImageList({imgUrls}: ProductImageListProps) {
                     />
                     <Expand className="absolute bottom-2 right-2 w-6 h-6"/>
                 </div>
-                <ul className="flex gap-2 p-2 rounded-custom bg-muted-background overflow-x-auto scrollbar-track-transparent scrollbar-thumb-border/50 scrollbar-thin">
+                <ul className="flex w-80 gap-2 p-2 rounded-custom bg-muted-background overflow-x-auto scrollbar-track-transparent scrollbar-thumb-border/50 scrollbar-thin">
                     {
                         imgUrls.map((url, index) => (
                             <li
@@ -53,7 +53,7 @@ export function ProductImageList({imgUrls}: ProductImageListProps) {
             </section>
             {
                 isImgOpen && (
-                    <section className="fixed inset-0 z-50 flex items-center justify-center bg-background/80">
+                    <section className="fixed inset-0 z-50 flex items-center justify-center bg-background/85">
                         <div
                             className="relative w-4/5 h-4/5 bg-muted-background rounded-custom cursor-pointer"
                             onClick={() => setIsImgOpen(false)}

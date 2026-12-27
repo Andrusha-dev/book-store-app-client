@@ -4,28 +4,31 @@ import {useAuth} from "@/features/auth/hooks/use-auth";
 import {useForm} from "react-hook-form";
 import {CreateUserDto} from "@/shared/api/dto";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {convertErrorMessageToString} from "@/shared/utils/error.utils";
 import {Input} from "@/shared/components/ui/Input";
 import {Button} from "@/shared/components/ui/Button";
-import {RegisterInput, registerInputSchema} from "@/features/auth/schemas/register-input.schema";
+import {RegisterInput, registerInputSchema} from "@/features/auth/schemas/register.schema";
 import {Checkbox} from "@/shared/components/ui/Checkbox";
+import {toCreateUserDto} from "@/features/auth/mappers/register.mapper";
 
 export const RegistrationForm = () => {
   const auth = useAuth();
   const {
     register,
     handleSubmit,
+    reset,
     setError,
     formState: {errors, isSubmitting},
   } = useForm({
     resolver: zodResolver(registerInputSchema)
   });
 
-  const onSubmit = async (data: RegisterInput) => {
+  const onSubmit = async (registerInput: RegisterInput) => {
     try {
-      await auth.register(data);
+      const dto: CreateUserDto = toCreateUserDto(registerInput);
+      await auth.register(dto);
+      reset();
     } catch (error) {
-      setError("root", {message: convertErrorMessageToString((error as Error).message)});
+      setError("root", {message: (error as Error).message});
     }
   }
 
@@ -93,9 +96,11 @@ export const RegistrationForm = () => {
         <div>
           <label className="block text-sm font-medium mb-1">Рік народження</label>
           <Input
-              type="number"
+              type="text"
               {...register("birthYear")}
               placeholder="1980"
+              //Дозволяєм вводити лише десяткові цифри
+              onChange={e => e.target.value = e.target.value.replace(/\D/, "")}
           />
           {errors.birthYear && <div className="text-xs text-error-foreground">{errors.birthYear.message}</div>}
         </div>

@@ -4,7 +4,12 @@ import {
     productControllerFindMany,
     productControllerFindOne
 } from "@/shared/api/services/product";
-import {ProductFiltersResponseDto, ProductResponseDto, ProductsResponseDto} from "@/shared/api/dto";
+import {
+    ProductControllerFindManyParams,
+    ProductFiltersResponseDto,
+    ProductResponseDto,
+    ProductsResponseDto
+} from "@/shared/api/dto";
 import {ProductsQuery} from "@/features/product/schemas/products-query.schema";
 
 
@@ -15,11 +20,11 @@ export async function getProductById(id: string): Promise<ProductResponseDto> {
     return await productControllerFindOne(id);
 }
 
-export async function getManyProducts(productsQuery: ProductsQuery): Promise<ProductsResponseDto> {
+export async function getManyProducts(params: ProductControllerFindManyParams): Promise<ProductsResponseDto> {
     "use cache";
     cacheLife("minutes");
 
-    return await productControllerFindMany(productsQuery);
+    return await productControllerFindMany(params);
 }
 
 export async function getProductFilterOptions(): Promise<ProductFiltersResponseDto> {

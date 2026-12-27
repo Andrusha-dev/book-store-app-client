@@ -13,7 +13,7 @@ export function ProductList({products}: ProductListProps) {
     }
     return (
         <nav className="rounded-custom bg-card-background text-card-foreground p-2 shadow-md shadow-shadow">
-            <ul className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                 {products.map((product) => ProductCard({product}))}
             </ul>
         </nav>

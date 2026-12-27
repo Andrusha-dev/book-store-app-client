@@ -6,42 +6,42 @@ import {useForm} from "react-hook-form";
 import {LoginDto} from "@/shared/api/dto";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useAuth} from "@/features/auth/hooks/use-auth";
-import {convertErrorMessageToString} from "@/shared/utils/error.utils";
 import {PageLoader} from "@/shared/components/ui/PageLoader";
 import {Input} from "@/shared/components/ui/Input";
 import {Button} from "@/shared/components/ui/Button";
 import Link from "next/link";
 import Image from "next/image";
 import {GoogleAuth} from "@/features/auth/components/GoogleAuth";
+import {LoginInput, loginInputSchema} from "@/features/auth/schemas/login.schema";
+import {toLoginDto} from "@/features/auth/mappers/login.mapper";
 
 
 
 //Компонент форми логіну
 export function LoginForm() {
     const {login} = useAuth();
-    const [serverError, setServerError] = useState<string | null>(null);
 
     const {
-        register,
-        handleSubmit,
-        formState: {errors, isSubmitting}
-    } = useForm<LoginDto>({
-        resolver: zodResolver(LoginDto),
-        defaultValues: {
-            email: "",
-            password: ""
-        }
+        register, //звязує поле форми з полем отриманого обєкта
+        handleSubmit, //обробник події відправки форми
+        reset, //скидає вміст полів форми
+        setError, //встановлює помилки полів форми чи відповіді сервера
+        formState: {errors, isSubmitting}, //обєкт стану (помилки, стану відправки)
+    } = useForm({
+        resolver: zodResolver(loginInputSchema)
     });
 
-    const onSubmit = async (data: LoginDto) => {
-        setServerError(null);
 
+    const onSubmit = async (loginInput: LoginInput): Promise<void> => {
         try {
-            await login(data); //Здійснюєм логін
-        } catch(error) {
-            setServerError(convertErrorMessageToString((error as Error).message));
+            const dto: LoginDto = toLoginDto(loginInput);
+            await login(dto);
+            reset();
+        } catch (error) {
+            setError("root", {message: (error as Error).message});
         }
     }
+
 
     return (
         <form
@@ -49,9 +49,7 @@ export function LoginForm() {
             className="flex flex-col align-bottom gap-4 max-w-md bg-form-background text-form-foreground rounded-custom shadow-md p-6 "
         >
             <h2 className="text-xl font-bold text-center">Форма автентифікації</h2>
-
-            {serverError && <div className="p-3 text-sm text-red-600 bg-red-100 rounded-md">{serverError}</div>}
-
+            {errors.root && <div className="p-3 text-sm bg-error-background text-error-foreground  rounded-custom">{errors.root.message}</div>}
             <div>
                 <label className="block text-sm font-medium mb-1">Email</label>
                 <Input
@@ -61,7 +59,6 @@ export function LoginForm() {
                 />
                 {errors.email && <span className="text-xs text-red-500 mt-1 block">{errors.email.message}</span>}
             </div>
-
             <div>
                 <label className="block text-sm font-medium mb-1">Пароль</label>
                 <Input
@@ -69,9 +66,7 @@ export function LoginForm() {
                     {...register('password')} // Те ж саме для пароля
                     placeholder="••••••••"
                 />
-                {errors.password && (
-                    <span className="text-xs text-red-500 mt-1 block">{errors.password.message}</span>
-                )}
+                {errors.password && <span className="text-xs text-red-500 mt-1 block">{errors.password.message}</span>}
             </div>
             <Button
                 type="submit"

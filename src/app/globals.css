@@ -7,7 +7,7 @@
   /*Фон*/
   --background: #f4ecec;
   --muted-background: #e1d7cd;
-  --card-background: #f6c49f;
+  --card-background: #f3ded0;
   --card-hover-background: #f7d2b7;
   --card-item-background: #edc4a5;
   --error-background: #bfbdbd;
@@ -34,7 +34,7 @@
   --footer-foreground: #171717;
   --sidebar-foreground: #171717;
   /*Рамка*/
-  --border: #232225;
+  --border: #aaa8ae;
   /*Тінь*/
   --shadow: #0000001a;
   /*Рамка виділення полів, кнопок*/
@@ -78,7 +78,7 @@
   --sidebar-foreground: #f4ecec;
 
   /*Рамка*/
-  --border: #ada9b6;
+  --border: #5c5a61;
   /*Тінь*/
   --shadow: #272626;
   /*Рамка виділення полів, кнопок*/

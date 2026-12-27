@@ -4,32 +4,28 @@ import { useRouter } from "next/navigation";
 import {
     authControllerLoginWithCredentials, authControllerLogout, authControllerRegister, getAuthControllerGoogleAuthUrl,
 } from "@/shared/api/services/auth";
-import {AuthResponseDto, CreateUserDto, LoginDto} from "@/shared/api/dto";
-import {useEffect, useState} from "react";
+import {CreateUserDto, LoginDto} from "@/shared/api/dto";
 import {useAuthStore} from "@/features/auth/store/auth.store";
 import {env} from "@/shared/config/env";
-import {useQueryClient} from "@tanstack/react-query";
+import {useState} from "react";
 
 export function useAuth() {
     const router = useRouter();
     const {setAuthStatus} = useAuthStore();
-    const queryClient = useQueryClient();
 
     const register = async (dto: CreateUserDto) => {
-        const response: AuthResponseDto = await authControllerRegister(dto);
-        queryClient.clear();
-        localStorage.setItem("accessToken", response.accessToken);
+        await authControllerRegister(dto);
         setAuthStatus("authenticated");
         router.replace("/account");
     }
 
     const login = async (dto: LoginDto) => {
-        const response: AuthResponseDto = await authControllerLoginWithCredentials(dto);
-        queryClient.clear();
-        localStorage.setItem("accessToken", response.accessToken);
+        await authControllerLoginWithCredentials(dto);
         setAuthStatus("authenticated");
         router.replace("/account");
+
     }
+
     const loginWithGoogleOAuth = async () => {
         //Робимо редірект в браузері на ендпойнт сервера для google OAuth
         window.location.href = `${env.NEXT_PUBLIC_BACKEND_URL}${getAuthControllerGoogleAuthUrl()}`
@@ -38,10 +34,8 @@ export function useAuth() {
     const logout = async () => {
         try {
             await authControllerLogout();
-        } catch {} //При збої очистки куки, глушим помилку, щоб решта локальних даних очистилась
+        } catch {} //При збої очистки куки, глушим помилку, щоб очистити статус в глобальному стейті
 
-        queryClient.clear();
-        localStorage.removeItem("accessToken");
         setAuthStatus("guest");
         router.replace("/login");
     }

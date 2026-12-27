@@ -12,7 +12,7 @@ export const ErrorResponseDto = zod.object({
   "timestamp": zod.string(),
   "path": zod.string(),
   "method": zod.string(),
-  "message": zod.union([zod.string(),zod.array(zod.string())]).describe('Повідомлення про помилку (рядок або масив рядків)')
+  "message": zod.string()
 })
 
 export type ErrorResponseDto = zod.input<typeof ErrorResponseDto>;

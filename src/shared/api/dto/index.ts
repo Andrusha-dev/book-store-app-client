@@ -21,7 +21,6 @@ export * from './adminUserControllerCreateBody.zod';
 export * from './adminUserControllerFindManyParams.zod';
 export * from './authControllerLoginWithCredentialsBody.zod';
 export * from './authControllerRegisterBody.zod';
-export * from './authResponseDto.zod';
 export * from './authorControllerFindManyParams.zod';
 export * from './authorResponseDto.zod';
 export * from './authorsResponseDto.zod';

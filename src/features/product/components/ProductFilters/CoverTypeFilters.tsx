@@ -2,12 +2,18 @@
 
 import {Heading} from "@/shared/components/ui/Heading";
 import {Checkbox} from "@/shared/components/ui/Checkbox";
-import {ProductsQuery, productsQueryKeys} from "@/features/product/schemas/products-query.schema";
+import {
+    ProductCoverTypes,
+    productCoverTypesKeys,
+    ProductsQuery,
+    productsQueryKeys
+} from "@/features/product/schemas/products-query.schema";
 import {useProductUrlParams} from "@/features/product/hooks/use-product-url-params";
+import {productCoverTypesLabels} from "@/features/product/constants/product-cover-types.constants";
 
 
 interface CoverTypeFiltersProps {
-    coverTypes: string[];
+    coverTypes: ProductCoverTypes[];
 }
 
 export function CoverTypeFilters({coverTypes}: CoverTypeFiltersProps) {
@@ -24,7 +30,7 @@ export function CoverTypeFilters({coverTypes}: CoverTypeFiltersProps) {
                                 checked={searchParams.has(productsQueryKeys.coverTypes, coverType)}
                                 onChange={(e) => toggleParam(productsQueryKeys.coverTypes, coverType, e.target.checked)}
                             />
-                            <span>{coverType}</span>
+                            <span>{productCoverTypesLabels[`${coverType}`]}</span>
                         </div>
                     ))
                 }
