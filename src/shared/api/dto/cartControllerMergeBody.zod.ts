@@ -11,9 +11,9 @@ import * as zod from 'zod';
 
 export const CartControllerMergeBody = zod.object({
   "items": zod.array(zod.object({
-  "productId": zod.uuid(),
-  "quantity": zod.number().min(1)
-}))
+    "productId": zod.uuid(),
+    "quantity": zod.number().min(1)
+  }))
 })
 
 export type CartControllerMergeBody = zod.input<typeof CartControllerMergeBody>;

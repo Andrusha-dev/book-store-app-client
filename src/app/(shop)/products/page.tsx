@@ -4,7 +4,7 @@ import {ProductControllerFindManyParams, ProductsResponseDto} from "@/shared/api
 import {Pagination} from "@/shared/components/ui/Pagination";
 import {ProductsQuery, productsQuerySchema} from "@/features/product/schemas/products-query.schema";
 import {ProductFilters} from "@/features/product/components/ProductFilters/ProductFilters";
-import {getManyProducts, getProductFilterOptions} from "@/features/product/api/product.clients";
+import {getProductFilterOptions, getProducts} from "@/features/product/api/product.clients";
 import {SortOrder} from "@/shared/components/ui/SortOrder";
 import {ProductSort} from "@/features/product/components/ProductSort";
 
@@ -15,7 +15,7 @@ export default async function ProductsPage({searchParams}: PageProps<"/products"
     const productsQuery: ProductsQuery = productsQuerySchema.parse(raw);
 
     const [productsResponseDto, productFiltersResponseDto] = await Promise.all([
-        getManyProducts(productsQuery),//Тип ProductsQuery має бути повністю сумісним з типом аргументу методу
+        getProducts(productsQuery),//Тип ProductsQuery має бути повністю сумісним з типом аргументу методу
         getProductFilterOptions()
     ]);
 

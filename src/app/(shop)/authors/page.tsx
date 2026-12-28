@@ -8,7 +8,7 @@ import {AuthorsQuery, authorsQuerySchema} from "@/features/author/schemas/author
 import {getAuthors} from "@/features/author/api/author.clients";
 import {AuthorsResponseDto} from "@/shared/api/dto";
 import {AuthorList} from "@/features/author/components/AuthorList/AuthorList";
-import {SearchFilter} from "@/features/author/components/SearchFilter";
+import {AuthorSearchFilter} from "@/features/author/components/AuthorSearchFilter";
 import {AuthorSort} from "@/features/author/components/AuthorSort";
 
 
@@ -21,7 +21,7 @@ export default async function AuthorsPage({searchParams}: PageProps<"/authors">)
     return (
         <section className="p-2 bg-muted-background text-muted-foreground rounded-custom flex flex-col gap-2">
             <div className="flex items-stretch gap-2">
-                <SearchFilter/>
+                <AuthorSearchFilter/>
                 <AuthorSort/>
             </div>
             <AuthorList authors={authorsResponseDto.data}/>

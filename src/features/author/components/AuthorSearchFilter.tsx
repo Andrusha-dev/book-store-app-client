@@ -6,7 +6,7 @@ import {useAuthorUrlParams} from "@/features/author/hooks/use-author-url-params"
 import {authorsQueryKeys} from "@/features/author/schemas/authors-query.schema";
 
 
-export function SearchFilter() {
+export function AuthorSearchFilter() {
     const {searchParams, changeSearchParam} = useAuthorUrlParams();
 
 

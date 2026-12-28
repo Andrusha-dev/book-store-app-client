@@ -1,4 +1,3 @@
-import {productControllerFindOne} from "@/shared/api/services/product";
 import {ProductResponseDto} from "@/shared/api/dto";
 import {ProductDetails} from "@/features/product/components/ProductDetails/ProductDetails";
 import {getProductById} from "@/features/product/api/product.clients";

@@ -16,7 +16,7 @@ export function AuthorCard({author}: AuthorCardProps) {
                 <Heading headingSize="h3"><Link href={`/authors/${author.id}`} className="text-link-foreground">{author.name}</Link></Heading>
                 <Link
                     href={`/products?${productsQueryKeys.authors}=${author.name}`}
-                    className="inline-block font-weight-bold hover:text-link-foreground"
+                    className="inline-block font-weight-bold text-link-foreground"
                 >
                     Книги автора
                 </Link>

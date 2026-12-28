@@ -20,7 +20,7 @@ export async function getProductById(id: string): Promise<ProductResponseDto> {
     return await productControllerFindOne(id);
 }
 
-export async function getManyProducts(params: ProductControllerFindManyParams): Promise<ProductsResponseDto> {
+export async function getProducts(params: ProductControllerFindManyParams): Promise<ProductsResponseDto> {
     "use cache";
     cacheLife("minutes");
 
