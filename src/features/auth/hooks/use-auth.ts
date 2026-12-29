@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import {
-    authControllerLoginWithCredentials, authControllerLogout, authControllerRegister, getAuthControllerGoogleAuthUrl,
+    authControllerLoginWithCredentials, authControllerLogout,
+    authControllerRefresh, authControllerRegister, getAuthControllerGoogleAuthUrl,
 } from "@/shared/api/services/auth";
 import {CreateUserDto, LoginDto} from "@/shared/api/dto";
 import {useAuthStore} from "@/features/auth/store/auth.store";
@@ -23,7 +24,6 @@ export function useAuth() {
         await authControllerLoginWithCredentials(dto);
         setAuthStatus("authenticated");
         router.replace("/account");
-
     }
 
     const loginWithGoogleOAuth = async () => {
@@ -39,7 +39,6 @@ export function useAuth() {
         setAuthStatus("guest");
         router.replace("/login");
     }
-
 
     return {
         register,
