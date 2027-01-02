@@ -1,5 +1,5 @@
 import {ProductsQuery, productsQuerySchema} from "@/features/product/schemas/products-query.schema";
-import {getManyProducts, getProductFilterOptions} from "@/features/product/api/product.clients";
+import {getProductFilterOptions} from "@/features/product/api/product.clients";
 import {ProductFilters} from "@/features/product/components/ProductFilters/ProductFilters";
 import {ProductSort} from "@/features/product/components/ProductSort";
 import {ProductList} from "@/features/product/components/ProductList/ProductList";
